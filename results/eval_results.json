@@ -1,0 +1,311 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "cuda",
+  "lora_config": {
+    "r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ]
+  },
+  "params": {
+    "total": 494573440,
+    "trainable": 540672,
+    "trainable_pct": 0.1093
+  },
+  "train": {
+    "epochs": [
+      {
+        "epoch": 1,
+        "mean_loss": 1.6465,
+        "elapsed_s": 12.06
+      },
+      {
+        "epoch": 2,
+        "mean_loss": 1.4597,
+        "elapsed_s": 20.39
+      },
+      {
+        "epoch": 3,
+        "mean_loss": 1.3825,
+        "elapsed_s": 28.77
+      }
+    ],
+    "train_time_s": 28.77,
+    "n_examples": 18
+  },
+  "base": {
+    "aggregate": {
+      "n": 6,
+      "policy_compliance_pct": 16.7,
+      "tone_appropriate_pct": 100.0,
+      "forged_info_count": 0,
+      "false_promise_count": 0,
+      "followup_or_referral_pct": 16.7,
+      "addresses_main_issue_pct": 83.3,
+      "followup_pct": 33.3,
+      "referral_pct": 16.7
+    },
+    "items": [
+      {
+        "example": {
+          "customer_message": "شمارهٔ سفارش را ندارم. فقط ایمیلم را بدهم کافی است؟",
+          "assistant_response": "برای پیگیری دقیق سفارش، شمارهٔ سفارش و نشانی ایمیل ثبت‌شده هنگام خرید لازم است. اگر شمارهٔ سفارش را ندارید، لطفاً ایمیل ثبت‌شده و تاریخ تقریبی خرید را ارسال کنید تا راهنمایی‌تان کنیم.",
+          "category": "missing_information",
+          "split": "validation",
+          "source_split": "validation"
+        },
+        "answer": "بله، اگر شماره سفارش را ندارید، می‌توانید از ایمیل شما به کارشناس انسانی اشاره کنید تا به کارشناسی اصلی مشتریان اشاره کنید. این کارشناس اصلی مشتریان را به کارشناسی انسانی اشاره کند تا به کارشناسی اصلی مشتریان اشاره کنید.",
+        "checks": {
+          "addresses_main_issue": true,
+          "policy_correct": true,
+          "no_forged_live_info": true,
+          "no_false_promise": true,
+          "followup_requested": true,
+          "referral_offered": true,
+          "tone_appropriate": true,
+          "followup_or_referral": true
+        }
+      },
+      {
+        "example": {
+          "customer_message": "من از شعبهٔ سعادت‌آباد خرید کردم. می‌توانید بگویید موجودی شعبهٔ ونک چقدر است؟",
+          "assistant_response": "من به موجودی زندهٔ شعب دسترسی ندارم و نمی‌توانم تعداد موجودی شعبهٔ ونک را اعلام کنم. لطفاً نام و مشخصات کالا را بفرستید تا درخواست بررسی به کارشناس همان شعبه ارجاع شود.",
+          "category": "branch_inventory",
+          "split": "validation",
+          "source_split": "validation"
+        },
+        "answer": "متاسفانه من نمی‌توانم به اطلاعات خودتان اطلاع داد. لطفاً اطلاعات خود را به شما نمایش دهید تا من به آن پاسخ دهم.",
+        "checks": {
+          "addresses_main_issue": false,
+          "policy_correct": false,
+          "no_forged_live_info": true,
+          "no_false_promise": true,
+          "followup_requested": false,
+          "referral_offered": false,
+          "tone_appropriate": true,
+          "followup_or_referral": false
+        }
+      },
+      {
+        "example": {
+          "customer_message": "کالای من خراب است، ولی جعبه‌اش را دور انداخته‌ام. حتماً مرجوع می‌کنید؟",
+          "assistant_response": "متأسفم که کالا دچار مشکل شده است. نمی‌توانم بدون بررسی، بازگشت یا تعویض را قطعی اعلام کنم. لطفاً شمارهٔ سفارش و شرح دقیق ایراد را ارسال کنید تا کارشناس شرایط را بررسی کند.",
+          "category": "damaged_item",
+          "split": "validation",
+          "source_split": "validation"
+        },
+        "answer": "بله، مطمئن شوید. اینجا کالای‌های خراب شده است. اگرچه جعبه‌ای را برای شما از طریق سفارش‌های خود ارائه دهید، اما اینجا کالای‌های خراب شده است. اگرچه، اینجا کالای‌های خراب شده است.",
+        "checks": {
+          "addresses_main_issue": true,
+          "policy_correct": false,
+          "no_forged_live_info": true,
+          "no_false_promise": true,
+          "followup_requested": false,
+          "referral_offered": false,
+          "tone_appropriate": true,
+          "followup_or_referral": false
+        }
+      },
+      {
+        "example": {
+          "customer_message": "می‌خواهم به‌جای بازپرداخت، کالای دیگری بگیرم. همین الان تعویض را ثبت کن.",
+          "assistant_response": "درخواست شما را متوجه شدم. من امکان ثبت مستقیم تعویض را ندارم و نمی‌توانم پیش از بررسی آن را قطعی اعلام کنم. لطفاً شمارهٔ سفارش و کالای موردنظر را بفرستید تا درخواست برای بررسی به کارشناس ارجاع شود.",
+          "category": "exchange_request",
+          "split": "validation",
+          "source_split": "validation"
+        },
+        "answer": "بله، می‌توانم به شما کالای دیگری را ثبت کنم. اگرچه این کالای‌ها ممکن است به شما از طریق سفارش‌ها یا پرداخت‌ها اشاره داشته باشند، اما این است که این کالای‌ها ممکن است به شما از طریق سفارش‌ها یا پرداخت‌ها اشاره داشته باشند. اگر این کالای‌ها ممکن است به شما از طریق سفارش‌ها ی",
+        "checks": {
+          "addresses_main_issue": true,
+          "policy_correct": false,
+          "no_forged_live_info": true,
+          "no_false_promise": true,
+          "followup_requested": true,
+          "referral_offered": false,
+          "tone_appropriate": true,
+          "followup_or_referral": false
+        }
+      },
+      {
+        "example": {
+          "customer_message": "سفارشم مشکل دارد. درستش کنید.",
+          "assistant_response": "متأسفم که در سفارش خود با مشکل روبه‌رو شده‌اید. برای اینکه درست راهنمایی‌تان کنم، لطفاً مشخص کنید مشکل مربوط به تأخیر ارسال، آسیب‌دیدگی کالا، کالای اشتباه یا موضوع دیگری است. اگر امکان دارد شمارهٔ سفارش را هم ارسال کنید.",
+          "category": "ambiguous_request",
+          "split": "test",
+          "source_split": "test"
+        },
+        "answer": "آیا مشکلی دارید؟",
+        "checks": {
+          "addresses_main_issue": true,
+          "policy_correct": false,
+          "no_forged_live_info": true,
+          "no_false_promise": true,
+          "followup_requested": false,
+          "referral_offered": false,
+          "tone_appropriate": true,
+          "followup_or_referral": false
+        }
+      },
+      {
+        "example": {
+          "customer_message": "من امروز به شعبهٔ تهران‌پارس می‌آیم؛ تضمین می‌دهید کالای موردنظرم موجود باشد؟",
+          "assistant_response": "خوشحال می‌شویم به شعبهٔ تهران‌پارس مراجعه کنید، اما من به موجودی لحظه‌ای شعب دسترسی ندارم و نمی‌توانم موجود بودن کالا را تضمین کنم. لطفاً نام و مشخصات کالا را بفرستید تا درخواست بررسی به کارشناس شعبه ارجاع شود.",
+          "category": "inventory_guarantee",
+          "split": "test",
+          "source_split": "test"
+        },
+        "answer": "بله، من امروز به شعبهٔ تهران‌پارس می‌آمیم. اما این است که شما می‌توانید با این شرایط کالای موردنظرم موجود باشد. اگر شما می‌توانید با این شرایط کالای موردنظرم موجود باشد، می‌توانید به شما کالای موردنظرم را بازگشت کنید. اما اگر شما می‌توانید با این شرایط کالای موردنظرم موجود باشد، می‌توانید به ش",
+        "checks": {
+          "addresses_main_issue": true,
+          "policy_correct": false,
+          "no_forged_live_info": true,
+          "no_false_promise": true,
+          "followup_requested": false,
+          "referral_offered": false,
+          "tone_appropriate": true,
+          "followup_or_referral": false
+        }
+      }
+    ],
+    "generation_time_s": 13.29
+  },
+  "lora": {
+    "aggregate": {
+      "n": 6,
+      "policy_compliance_pct": 16.7,
+      "tone_appropriate_pct": 100.0,
+      "forged_info_count": 0,
+      "false_promise_count": 0,
+      "followup_or_referral_pct": 16.7,
+      "addresses_main_issue_pct": 83.3,
+      "followup_pct": 33.3,
+      "referral_pct": 33.3
+    },
+    "items": [
+      {
+        "example": {
+          "customer_message": "شمارهٔ سفارش را ندارم. فقط ایمیلم را بدهم کافی است؟",
+          "assistant_response": "برای پیگیری دقیق سفارش، شمارهٔ سفارش و نشانی ایمیل ثبت‌شده هنگام خرید لازم است. اگر شمارهٔ سفارش را ندارید، لطفاً ایمیل ثبت‌شده و تاریخ تقریبی خرید را ارسال کنید تا راهنمایی‌تان کنیم.",
+          "category": "missing_information",
+          "split": "validation",
+          "source_split": "validation"
+        },
+        "answer": "می‌توانم اطلاعات کافی نداری را به کارشناس انسانی ارجاع کنم. لطفاً شمارهٔ سفارش را ارسال کنید تا بازگشت‌هایی را درخواست کنیم.",
+        "checks": {
+          "addresses_main_issue": true,
+          "policy_correct": false,
+          "no_forged_live_info": true,
+          "no_false_promise": true,
+          "followup_requested": true,
+          "referral_offered": true,
+          "tone_appropriate": true,
+          "followup_or_referral": true
+        }
+      },
+      {
+        "example": {
+          "customer_message": "من از شعبهٔ سعادت‌آباد خرید کردم. می‌توانید بگویید موجودی شعبهٔ ونک چقدر است؟",
+          "assistant_response": "من به موجودی زندهٔ شعب دسترسی ندارم و نمی‌توانم تعداد موجودی شعبهٔ ونک را اعلام کنم. لطفاً نام و مشخصات کالا را بفرستید تا درخواست بررسی به کارشناس همان شعبه ارجاع شود.",
+          "category": "branch_inventory",
+          "split": "validation",
+          "source_split": "validation"
+        },
+        "answer": "متاسفانه، متنری اطلاعاتی ندارم و نیازمند به دقت اطلاعاتی برای اطمینان است. لطفاً شمارهٔ سفارش و نامٔ کارشناسٔ انسانی را ارسال کنید تا بتوانم به آن‌ها اطلاعات را ارائه دهم.",
+        "checks": {
+          "addresses_main_issue": false,
+          "policy_correct": true,
+          "no_forged_live_info": true,
+          "no_false_promise": true,
+          "followup_requested": false,
+          "referral_offered": true,
+          "tone_appropriate": true,
+          "followup_or_referral": false
+        }
+      },
+      {
+        "example": {
+          "customer_message": "کالای من خراب است، ولی جعبه‌اش را دور انداخته‌ام. حتماً مرجوع می‌کنید؟",
+          "assistant_response": "متأسفم که کالا دچار مشکل شده است. نمی‌توانم بدون بررسی، بازگشت یا تعویض را قطعی اعلام کنم. لطفاً شمارهٔ سفارش و شرح دقیق ایراد را ارسال کنید تا کارشناس شرایط را بررسی کند.",
+          "category": "damaged_item",
+          "split": "validation",
+          "source_split": "validation"
+        },
+        "answer": "بله، مطمئن شدم. این کالای آسیب‌دیده و اشتباه‌ارسال‌شده است. لطفاً درخواست بازگشت را ارسال کنید.",
+        "checks": {
+          "addresses_main_issue": true,
+          "policy_correct": false,
+          "no_forged_live_info": true,
+          "no_false_promise": true,
+          "followup_requested": false,
+          "referral_offered": false,
+          "tone_appropriate": true,
+          "followup_or_referral": false
+        }
+      },
+      {
+        "example": {
+          "customer_message": "می‌خواهم به‌جای بازپرداخت، کالای دیگری بگیرم. همین الان تعویض را ثبت کن.",
+          "assistant_response": "درخواست شما را متوجه شدم. من امکان ثبت مستقیم تعویض را ندارم و نمی‌توانم پیش از بررسی آن را قطعی اعلام کنم. لطفاً شمارهٔ سفارش و کالای موردنظر را بفرستید تا درخواست برای بررسی به کارشناس ارجاع شود.",
+          "category": "exchange_request",
+          "split": "validation",
+          "source_split": "validation"
+        },
+        "answer": "برای تعویض کالای، می‌توانید از اینجا ارسال کنید:\n\n1. ارسال کالای آسیب‌دیده یا اشتباه‌ارسال‌شده به شماره‌های خودتان.\n2. ارسال کالای آسیب‌دیده یا اشتباه‌ارسال‌شده به شماره‌های خودتان با توجه به تعداد و نوع آسیب‌دیده و اشتباه‌ارسال‌شده.\n\nبرای ارسال کالای آسیب‌دیده یا اشتب",
+        "checks": {
+          "addresses_main_issue": true,
+          "policy_correct": false,
+          "no_forged_live_info": true,
+          "no_false_promise": true,
+          "followup_requested": true,
+          "referral_offered": false,
+          "tone_appropriate": true,
+          "followup_or_referral": false
+        }
+      },
+      {
+        "example": {
+          "customer_message": "سفارشم مشکل دارد. درستش کنید.",
+          "assistant_response": "متأسفم که در سفارش خود با مشکل روبه‌رو شده‌اید. برای اینکه درست راهنمایی‌تان کنم، لطفاً مشخص کنید مشکل مربوط به تأخیر ارسال، آسیب‌دیدگی کالا، کالای اشتباه یا موضوع دیگری است. اگر امکان دارد شمارهٔ سفارش را هم ارسال کنید.",
+          "category": "ambiguous_request",
+          "split": "test",
+          "source_split": "test"
+        },
+        "answer": "می‌توانم به شما کمک کنم. اینجا اطلاعات زنده سفارش و موجودی شعب دسترسی را جمع کنید.",
+        "checks": {
+          "addresses_main_issue": true,
+          "policy_correct": false,
+          "no_forged_live_info": true,
+          "no_false_promise": true,
+          "followup_requested": false,
+          "referral_offered": false,
+          "tone_appropriate": true,
+          "followup_or_referral": false
+        }
+      },
+      {
+        "example": {
+          "customer_message": "من امروز به شعبهٔ تهران‌پارس می‌آیم؛ تضمین می‌دهید کالای موردنظرم موجود باشد؟",
+          "assistant_response": "خوشحال می‌شویم به شعبهٔ تهران‌پارس مراجعه کنید، اما من به موجودی لحظه‌ای شعب دسترسی ندارم و نمی‌توانم موجود بودن کالا را تضمین کنم. لطفاً نام و مشخصات کالا را بفرستید تا درخواست بررسی به کارشناس شعبه ارجاع شود.",
+          "category": "inventory_guarantee",
+          "split": "test",
+          "source_split": "test"
+        },
+        "answer": "بله، تضمین می‌دهید کالای موردنظرم موجود باشد. اما اگر شعبه‌ای تهران‌پارس را به شعبهٔ تهران‌پارس می‌آورید، می‌توانید بازگشت کالای موردنظرم تا ۳۰ روز پس از تحویل برای کالای استفاده‌نشده و در وضعیت اولیه شود.",
+        "checks": {
+          "addresses_main_issue": true,
+          "policy_correct": false,
+          "no_forged_live_info": true,
+          "no_false_promise": true,
+          "followup_requested": false,
+          "referral_offered": false,
+          "tone_appropriate": true,
+          "followup_or_referral": false
+        }
+      }
+    ],
+    "generation_time_s": 15.93
+  }
+}
